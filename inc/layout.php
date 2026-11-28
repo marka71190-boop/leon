@@ -71,7 +71,7 @@ function page_header(string $title = '', array $opt = []): void
         $script = ltrim(substr((string)($_SERVER['SCRIPT_NAME'] ?? ''), strlen(BASE)), '/');
         $canonical = abs_url($script === 'index.php' ? '' : $script);
     }
-    $img = (string)($opt['image'] ?? '') ?: setting('seo_og_image') ?: 'assets/logo/leonpro-horizontal-for-light-bg.png';
+    $img = (string)($opt['image'] ?? '') ?: setting('seo_og_image') ?: 'assets/og-image.jpg';
     if (str_starts_with($img, 'assets/')) {
         $ogImage = abs_url($img);
     } else {
@@ -101,7 +101,9 @@ function page_header(string $title = '', array $opt = []): void
 <meta property="og:description" content="<?= e($desc) ?>">
 <?php if ($canonical !== ''): ?><meta property="og:url" content="<?= e($canonical) ?>">
 <?php endif; ?><meta property="og:image" content="<?= e($ogImage) ?>">
-<meta property="og:image:alt" content="<?= e($opt['image_alt'] ?? setting('site_name')) ?>">
+<?php if ($ogImage === abs_url('assets/og-image.jpg')): ?><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<?php endif; ?><meta property="og:image:alt" content="<?= e($opt['image_alt'] ?? setting('site_name')) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <?php if (setting('yandex_verification') !== ''): ?><meta name="yandex-verification" content="<?= e(setting('yandex_verification')) ?>"><?php endif; ?>
 <?php if (setting('google_verification') !== ''): ?><meta name="google-site-verification" content="<?= e(setting('google_verification')) ?>"><?php endif; ?>
