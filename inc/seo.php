@@ -309,9 +309,3 @@ function analytics_policy_text(): string
         . 'просмотренные страницы, источник перехода, тип устройства и браузера, примерное местоположение по IP-адресу. Эти сведения используются только в обобщённом виде, чтобы улучшать Сайт. '
         . 'Посетитель может запретить cookie в настройках браузера или установить блокировщик Метрики (yandex.ru/support/metrica/general/opt-out.html).';
 }
-
-/** Код Яндекс.Вебмастера: из настроек, а если там пусто — встроенный (файл yandex_….html в корне сайта). */
-function yandex_verification(): string
-{
-    return trim(setting('yandex_verification')) ?: settings_schema()['yandex_verification'][3];
-}
