@@ -105,7 +105,7 @@ function page_header(string $title = '', array $opt = []): void
 <meta property="og:image:height" content="630">
 <?php endif; ?><meta property="og:image:alt" content="<?= e($opt['image_alt'] ?? setting('site_name')) ?>">
 <meta name="twitter:card" content="summary_large_image">
-<?php if (setting('yandex_verification') !== ''): ?><meta name="yandex-verification" content="<?= e(setting('yandex_verification')) ?>"><?php endif; ?>
+<?php if (yandex_verification() !== ''): ?><meta name="yandex-verification" content="<?= e(yandex_verification()) ?>"><?php endif; ?>
 <?php if (setting('google_verification') !== ''): ?><meta name="google-site-verification" content="<?= e(setting('google_verification')) ?>"><?php endif; ?>
 <link rel="icon" href="<?= url('favicon.ico') ?>" sizes="32x32">
 <link rel="icon" href="<?= url('assets/favicon.svg') ?>" type="image/svg+xml">
