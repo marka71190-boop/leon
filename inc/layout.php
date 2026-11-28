@@ -217,7 +217,7 @@ function page_footer(): void
 </footer>
 <?php if (metrika_id() !== '' && empty($_COOKIE['lp_cookie_ok']) && empty($_SESSION['admin_id'])): ?>
 <div class="cookie-note" data-cookie-note role="region" aria-label="Уведомление о cookie">
-  <span>Сайт использует файлы cookie и «Яндекс Метрику», чтобы понимать, как им пользуются. Подробнее — в <a href="<?= url(page_url('privacy')) ?>">политике обработки персональных данных</a>.</span>
+  <span>Сайт использует файлы cookie и «Яндекс Метрику»<?= setting('metrika_webvisor') === '1' ? ' с Вебвизором (запись действий на страницах)' : '' ?>, чтобы понимать, как им пользуются. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее — в <a href="<?= url(page_url('privacy')) ?>">политике обработки персональных данных</a>.</span>
   <button class="btn btn-accent" type="button" data-cookie-ok>Понятно</button>
 </div>
 <?php endif; ?>
