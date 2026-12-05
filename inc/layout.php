@@ -215,13 +215,15 @@ function page_footer(): void
     <a href="<?= url(page_url('oferta')) ?>">Публичная оферта</a>
   </div>
 </footer>
-<?php if (metrika_id() !== '' && empty($_COOKIE['lp_cookie_ok']) && empty($_SESSION['admin_id'])): ?>
+<?php if ((metrika_id() !== '' || callibri_on()) && empty($_COOKIE['lp_cookie_ok']) && empty($_SESSION['admin_id'])):
+    $svc = array_filter([metrika_id() !== '' ? '«Яндекс Метрику»' . (setting('metrika_webvisor') === '1' ? ' с Вебвизором (запись действий на страницах)' : '') : '', callibri_on() ? 'сервис учёта звонков Callibri' : '']); ?>
 <div class="cookie-note" data-cookie-note role="region" aria-label="Уведомление о cookie">
-  <span>Сайт использует файлы cookie и «Яндекс Метрику»<?= setting('metrika_webvisor') === '1' ? ' с Вебвизором (запись действий на страницах)' : '' ?>, чтобы понимать, как им пользуются. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее — в <a href="<?= url(page_url('privacy')) ?>">политике обработки персональных данных</a>.</span>
+  <span>Сайт использует файлы cookie, <?= implode(' и ', $svc) ?>, чтобы понимать, как им пользуются и откуда приходят обращения. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее — в <a href="<?= url(page_url('privacy')) ?>">политике обработки персональных данных</a>.</span>
   <button class="btn btn-accent" type="button" data-cookie-ok>Понятно</button>
 </div>
 <?php endif; ?>
 <script src="<?= asset('assets/app.js') ?>"></script>
+<?= callibri_code() ?>
 </body>
 </html>
 <?php
