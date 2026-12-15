@@ -24,6 +24,11 @@ if (is_post()) {
                 q('DELETE FROM order_events');
                 q('DELETE FROM orders');
                 $msg .= ' Удалено заказов: ' . $o . '.';
+                $ln = (int)q('SELECT COUNT(*) FROM leads')->fetchColumn();
+                foreach (glob(DATA_DIR . '/leads/*/*') ?: [] as $f) @unlink($f);
+                foreach (glob(DATA_DIR . '/leads/*', GLOB_ONLYDIR) ?: [] as $d) @rmdir($d);
+                q('DELETE FROM leads');
+                $msg .= ' Удалено запросов сметы: ' . $ln . '.';
             }
             if (post('with_consents') === '1') {
                 $c = (int)q('SELECT COUNT(*) FROM consents')->fetchColumn();
@@ -128,7 +133,7 @@ admin_header('Клиенты', 'clients');
   <form method="post" class="a-form" style="margin-top:14px" data-confirm="Удалить всех клиентов без возможности восстановления?">
     <?= csrf_field() ?><input type="hidden" name="action" value="purge">
     <p style="margin:0">Удаляются все аккаунты покупателей. Восстановить их нельзя. Отметьте, что удалить вместе с ними:</p>
-    <label class="a-check"><input type="checkbox" name="with_orders" value="1"> Все заказы и их историю</label>
+    <label class="a-check"><input type="checkbox" name="with_orders" value="1"> Все заказы и их историю, запросы сметы с файлами</label>
     <label class="a-check"><input type="checkbox" name="with_consents" value="1"> Журнал согласий на обработку персональных данных</label>
     <?= a_input('confirm', 'Для подтверждения впишите слово УДАЛИТЬ', '', 'text', '', ['required' => true, 'autocomplete' => 'off']) ?>
     <div><button class="a-btn a-btn-danger" type="submit">Удалить всех клиентов</button></div>

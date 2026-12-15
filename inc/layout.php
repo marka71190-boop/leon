@@ -12,6 +12,9 @@ function icon(string $name, int $size = 22): string
         'trash'  => '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
         'check'  => '<path d="M5 12l5 5 9-10"/>',
         'close'  => '<path d="M6 6l12 12M18 6L6 18"/>',
+        'clip'   => '<path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/>',
+        'mail'   => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+        'calc'   => '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/>',
     ];
     return '<svg class="ic" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($paths[$name] ?? '') . '</svg>';
 }
@@ -131,6 +134,7 @@ function page_header(string $title = '', array $opt = []): void
     <div class="container topbar-in">
       <span><?= e(setting('topbar_text')) ?></span>
       <?php if (min_order() > 0): ?><span>Заказ от <?= fmt_qty(min_order()) ?> шт.</span><?php endif; ?>
+      <?php if (setting('email') !== ''): ?><a class="topbar-mail" href="mailto:<?= e(setting('email')) ?>"><?= icon('mail', 15) ?><?= e(setting('email')) ?></a><?php endif; ?>
       <a class="topbar-phone" href="tel:<?= e(preg_replace('~[^\d+]~', '', setting('phone'))) ?>"><?= e(setting('phone')) ?></a>
     </div>
   </div>
@@ -222,6 +226,7 @@ function page_footer(): void
   <button class="btn btn-accent" type="button" data-cookie-ok>Понятно</button>
 </div>
 <?php endif; ?>
+<?= estimate_modal() ?>
 <script src="<?= asset('assets/app.js') ?>"></script>
 <?= callibri_code() ?>
 </body>

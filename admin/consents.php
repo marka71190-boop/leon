@@ -111,6 +111,7 @@ admin_header('Согласия', 'consents');
     <tr<?= $r['revoked_at'] ? ' style="opacity:.6"' : '' ?>>
       <td style="white-space:nowrap"><?= date('d.m.Y H:i:s', strtotime($r['created_at'])) ?></td>
       <td><?= e($sources[$r['source']] ?? $r['source']) ?>
+        <?php if (!empty($r['lead_id'])): ?><div style="font-size:13px"><a href="<?= url('admin/leads.php?id=' . (int)$r['lead_id']) ?>">запрос сметы № <?= (int)$r['lead_id'] ?></a></div><?php endif; ?>
         <?php if ($r['order_id']): ?><div style="font-size:13px"><?= $r['o_exists'] ? '<a href="' . url('admin/orders.php?id=' . (int)$r['order_id']) . '">заявка № ' . (int)$r['order_id'] . '</a>' : 'заявка № ' . (int)$r['order_id'] . ' (удалена)' ?></div><?php endif; ?>
       </td>
       <td><b><?= e($kinds[$r['kind']][0] ?? $r['kind']) ?></b><div class="a-muted" style="font-size:13px">«<?= e($r['checkbox_text']) ?>» ✓</div>

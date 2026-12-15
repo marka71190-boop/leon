@@ -8,7 +8,7 @@ $pagesNames = [
     'orders.php' => 'Заказы', 'products.php' => 'Товары', 'categories.php' => 'Разделы каталога', 'documents.php' => 'Документы',
     'pages.php' => 'Страницы', 'clients.php' => 'Клиенты', 'consents.php' => 'Согласия', 'settings.php' => 'Настройки сайта',
     'admins.php' => 'Администраторы', 'login.php' => 'Вход', 'logout.php' => 'Выход',
-    'products_io.php' => 'Товары: Excel', 'invoice.php' => 'Счёт', 'maintenance.php' => 'Тех. перерыв', 'seo.php' => 'SEO',
+    'products_io.php' => 'Товары: Excel', 'invoice.php' => 'Счёт', 'maintenance.php' => 'Тех. перерыв', 'seo.php' => 'SEO', 'leads.php' => 'Запросы сметы',
 ];
 $actions = [
     'save' => 'сохранение', 'delete' => 'удаление', 'advance' => 'следующий этап заказа', 'cancel' => 'отмена заказа',

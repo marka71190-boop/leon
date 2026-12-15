@@ -26,7 +26,7 @@ function translit_slug(string $s, int $max = 80): string
 function slug_reserved(): array
 {
     return ['catalog', 'product', 'contacts', 'certificates', 'cart', 'account', 'login', 'logout', 'order', 'invoice',
-            'admin', 'uploads', 'assets', 'api', 'inc', 'data', 'deploy', 'docker', 'index', 'route', 'search', 'sitemap', 'robots', 'favicon'];
+            'admin', 'uploads', 'assets', 'api', 'raschet-smety', 'estimate', 'inc', 'data', 'deploy', 'docker', 'index', 'route', 'search', 'sitemap', 'robots', 'favicon'];
 }
 
 /** Ссылки для url()/abs_url(): раздел, товар, страница */

@@ -146,6 +146,35 @@
     }
   });
   if (document.querySelector('[data-goal-order]')) goal('order');
+  if (document.querySelector('[data-goal-estimate]')) goal('estimate');
+
+  // «Рассчитать смету»: всплывающая форма (без JavaScript кнопка ведёт на страницу /raschet-smety)
+  var est = document.querySelector('[data-estimate-modal]');
+  if (est && typeof est.showModal === 'function') {
+    var msg = est.querySelector('[data-estimate-message]'), lastPrefill = '';
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-estimate]');
+      if (!b) return;
+      e.preventDefault();
+      est.querySelector('[data-estimate-from]').value = b.dataset.estimate || '';
+      var t = b.dataset.estimateText || '';
+      if (t && (!msg.value.trim() || msg.value === lastPrefill)) { msg.value = t; lastPrefill = t; }
+      est.showModal();
+      goal('estimate_open');
+      var first = est.querySelector('input[name="name"]');
+      if (first && !first.value) first.focus();
+    });
+    est.querySelector('[data-estimate-close]').addEventListener('click', function () { est.close(); });
+    est.addEventListener('click', function (e) { if (e.target === est) est.close(); });
+  }
+  document.querySelectorAll('[data-estimate-files]').forEach(function (inp) {
+    var label = inp.parentNode.querySelector('[data-estimate-files-label]'), def = label ? label.textContent : '';
+    inp.addEventListener('change', function () {
+      if (!label) return;
+      var names = Array.prototype.map.call(inp.files, function (f) { return f.name; });
+      label.textContent = names.length ? (names.length > 5 ? 'Не больше 5 файлов. Выбрано: ' + names.length : names.join(', ')) : def;
+    });
+  });
 
   // Уведомление о cookie
   var note = document.querySelector('[data-cookie-note]');

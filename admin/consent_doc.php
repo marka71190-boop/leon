@@ -92,7 +92,8 @@ $fileTitle = count($rows) === 1 ? 'Согласие № ' . $rows[0]['id'] : 'С
 <?php foreach ($rows as $r):
     $doc = $docs[$r['doc_hash']] ?? null;
     $site = $r['site'] ?: site_base_url();
-    $where = $r['source'] === 'order' ? 'форма оформления заявки' . ($r['order_id'] ? ' № ' . (int)$r['order_id'] : '') : 'форма регистрации';
+    $where = $r['source'] === 'order' ? 'форма оформления заявки' . ($r['order_id'] ? ' № ' . (int)$r['order_id'] : '')
+        : ($r['source'] === 'estimate' ? 'форма запроса расчёта (сметы)' . (!empty($r['lead_id']) ? ' № ' . (int)$r['lead_id'] : '') : 'форма регистрации');
     $docTitle = $doc['title'] ?? ($kinds[$r['kind']][0] ?? '');
 ?>
 <section class="sheet">

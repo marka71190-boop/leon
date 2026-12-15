@@ -142,7 +142,8 @@ page_header('Корзина', ['robots' => 'noindex, follow']);
 <?php if (!$items): ?>
   <div class="empty">
     <p style="margin:0 0 16px">В корзине пока пусто.</p>
-    <a class="btn btn-accent" href="<?= url('catalog') ?>">Перейти в каталог</a>
+    <div class="hero-actions" style="justify-content:center"><a class="btn btn-accent" href="<?= url('catalog') ?>">Перейти в каталог</a><?= estimate_button('Пустая корзина') ?></div>
+    <?php if (estimate_on()): ?><p class="muted small" style="margin:14px 0 0">Есть готовый список или спецификация? Пришлите её — рассчитаем смету.</p><?php endif; ?>
   </div>
 
 <?php else: ?>
@@ -223,6 +224,14 @@ page_header('Корзина', ['robots' => 'noindex, follow']);
       <div class="sum-row sum-total"><span>Ориентировочно</span><span><?= $showSum ? fmt_money($sum) : 'по запросу' ?></span></div>
       <button class="btn btn-accent btn-lg btn-block" type="submit" form="checkout" data-submit <?= $enough ? '' : 'disabled' ?>>Отправить заявку</button>
       <p class="small muted" style="margin:0" data-hint><?= $enough ? 'Отметьте согласие на обработку данных и с офертой.' : 'Добавьте ещё ' . fmt_qty($min - $total) . ' шт., чтобы отправить заявку.' ?></p>
+      <?php if (estimate_on()):
+          $cartText = "Прошу рассчитать смету по списку:\n" . implode("\n", array_map(fn($it) => '— ' . trim($it['name'] . ' ' . $it['size']) . ': ' . fmt_packs((int)$it['qty'], product_pack($it)), $items)); ?>
+      <div class="est-side">
+        <b>Нужен только предварительный расчёт?</b>
+        <span>Без реквизитов: отправим смету или КП по этой корзине на почту или в мессенджер.</span>
+        <?= estimate_button('Корзина (' . count($items) . ' поз.)', 'btn btn-outline btn-block', '', $cartText) ?>
+      </div>
+      <?php endif; ?>
     </aside>
   </div>
 <?php endif; ?>

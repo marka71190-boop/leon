@@ -11,6 +11,7 @@ $stats = [];
 if ($canOrders) {
     $stats[] = ['Новых заявок', (int)q("SELECT COUNT(*) FROM orders WHERE status='new'")->fetchColumn(), 'admin/orders.php?status=new'];
     $stats[] = ['Заказов в работе', (int)q("SELECT COUNT(*) FROM orders WHERE status IN ('new','contacted','delivery','paid','shipped')")->fetchColumn(), 'admin/orders.php'];
+    $stats[] = ['Новых запросов сметы', (int)q("SELECT COUNT(*) FROM leads WHERE status='new'")->fetchColumn(), 'admin/leads.php?status=new'];
 }
 if ($canProducts) $stats[] = ['Товаров на сайте', (int)q('SELECT COUNT(*) FROM products WHERE active=1')->fetchColumn(), 'admin/products.php'];
 if (admin_can($me, 'clients')) $stats[] = ['Клиентов', (int)q('SELECT COUNT(*) FROM users')->fetchColumn(), 'admin/clients.php'];

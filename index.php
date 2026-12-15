@@ -26,6 +26,7 @@ page_header('', [
     <p><?= nl2br(e(setting('hero_text'))) ?></p>
     <div class="hero-actions">
       <a class="btn btn-accent btn-lg" href="<?= url('catalog') ?>">Открыть каталог</a>
+      <?= estimate_button('Главная, первый экран', 'btn btn-dark btn-lg') ?>
       <a class="btn btn-outline btn-lg" href="#order">Как оформить заказ</a>
     </div>
     <div class="facts">
@@ -97,6 +98,16 @@ page_header('', [
     <li><span class="n">3</span><b>Согласование</b><span>Менеджер свяжется, подтвердит состав, стоимость и транспортную компанию.</span></li>
     <li><span class="n">4</span><b>Отгрузка</b><span><?= e(setting('delivery_note')) ?></span></li>
   </ol>
+  <?php if (estimate_on()): ?>
+  <div class="est-cta">
+    <span class="est-cta-ic" aria-hidden="true"><?= icon('calc', 26) ?></span>
+    <div>
+      <b>Нужен предварительный расчёт?</b>
+      <span>Не обязательно собирать корзину и заполнять реквизиты: оставьте заявку, пришлите список продукции или файл — подготовим смету или КП и отправим на почту или в мессенджер.</span>
+    </div>
+    <?= estimate_button('Главная, «Как проходит заказ»', 'btn btn-accent') ?>
+  </div>
+  <?php endif; ?>
 </section>
 
 <section class="container" style="padding-bottom:40px">

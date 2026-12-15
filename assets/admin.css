@@ -173,4 +173,9 @@ h2 { font-size: 18px; margin: 0 0 14px; }
 .a-checks small { display: block; color: var(--muted); font-size: 13px; }
 .a-todo { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .a-todo code { background: var(--soft); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+/* Запросы сметы */
+.pill-work { background: #FFF3C4; color: #6A4A00; }
+.pill-sent { background: #E3EEFF; color: #1E3F7A; }
+.pill-spam { background: #F2F2F2; color: #777; }
+.a-kv th { width: 160px; color: var(--muted); font-weight: 500; text-align: left; }
 

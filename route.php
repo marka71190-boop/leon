@@ -33,6 +33,7 @@ if (count($parts) === 1) {
     if ($one === 'catalog') $serve('catalog.php');
     if ($one === 'contacts') $serve('contacts.php');
     if ($one === 'certificates') $serve('certificates.php');
+    if ($one === 'raschet-smety') $serve('estimate.php');
     if ($one === 'sitemap.xml') $serve('sitemap.php');
     if ($one === 'robots.txt') $serve('robots.php');
     if ($one === 'favicon.ico' && is_file(__DIR__ . '/assets/favicon.ico')) {

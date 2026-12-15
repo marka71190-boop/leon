@@ -152,6 +152,12 @@ page_header($fullName, [
         <?php if ($inCart): ?><a href="<?= url('cart.php') ?>"><b>Товар в корзине — перейти к оформлению →</b></a><?php endif; ?>
         <span class="muted small"><?= min_order() > 0 ? 'Минимальный заказ — ' . fmt_qty(min_order()) . ' шт. по всей корзине. ' : '' ?><?= $pack ? 'Укажите количество упаковок, в упаковке ' . fmt_qty($pack) . ' шт.' : 'Заказ кратен ' . fmt_qty($step) . ' шт.' ?></span>
       </form>
+      <?php if (estimate_on()): ?>
+      <div class="est-inline">
+        <span><?= icon('calc', 20) ?> Нужен расчёт на объект или КП с несколькими позициями?</span>
+        <?= estimate_button('Товар: ' . $fullName, 'btn btn-outline', '', 'Интересует: ' . $fullName . ' — количество: ') ?>
+      </div>
+      <?php endif; ?>
 
       <div data-tabs>
         <div class="tabs" role="tablist" aria-label="Информация о товаре">

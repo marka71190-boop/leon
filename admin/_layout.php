@@ -5,11 +5,13 @@ function admin_header(string $title, string $active = '', bool $editor = false):
 {
     $admin = current_admin();
     $newOrders = admin_can($admin, 'orders') ? (int)q("SELECT COUNT(*) FROM orders WHERE status = 'new'")->fetchColumn() : 0;
+    $newLeads = admin_can($admin, 'orders') ? (int)q("SELECT COUNT(*) FROM leads WHERE status = 'new'")->fetchColumn() : 0;
     $isOwner = admin_can($admin, 'owner');
     // Пункт меню => [название, ссылка, нужный доступ]
     $all = [
         'index'      => ['Обзор', 'admin/index.php', ''],
         'orders'     => ['Заказы' . ($newOrders ? ' <b class="nbadge">' . $newOrders . '</b>' : ''), 'admin/orders.php', 'orders'],
+        'leads'      => ['Запросы сметы' . ($newLeads ? ' <b class="nbadge">' . $newLeads . '</b>' : ''), 'admin/leads.php', 'orders'],
         'products'   => ['Товары', 'admin/products.php', 'products'],
         'categories' => ['Разделы каталога', 'admin/categories.php', 'products'],
         'documents'  => ['Документы', 'admin/documents.php', 'products'],
